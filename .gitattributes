@@ -1,0 +1,323 @@
+# =============================================================================
+# Git Attributes Configuration
+# =============================================================================
+
+# =============================================================================
+# TEXT FILES
+# =============================================================================
+
+# Set default language for text files
+*.txt text
+*.md text
+*.yml text
+*.yaml text
+*.json text
+*.csv text
+*.tsv text
+*.xml text
+*.html text
+*.css text
+*.js text
+*.ts text
+*.sql text
+*.sh text
+*.bash text
+*.zsh text
+*.fish text
+*.bat text
+*.cmd text
+*.ps1 text
+*.psm1 text
+*.psd1 text
+
+# Docker files
+*.dockerfile text
+Dockerfile* text
+*.compose text
+docker-compose*.yml text
+
+# Environment files
+*.env text eol=lf
+*.env.* text eol=lf
+
+# Configuration files
+*.ini text
+*.conf text
+*.cfg text
+*.config text
+*.toml text
+
+# Log files
+*.log text
+
+# Documentation files
+*.doc text
+*.docx text
+*.pdf text eol=lf
+
+# =============================================================================
+# BINARY FILES
+# ==============================================================================
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tiff binary
+*.tif binary
+*.ico binary
+*.svg text
+*.webp binary
+
+# Audio/Video
+*.mp3 binary
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.wmv binary
+*.flv binary
+*.webm binary
+*.wav binary
+*.ogg binary
+
+# Archives
+*.zip binary
+*.tar binary
+*.gz binary
+*.bz2 binary
+*.xz binary
+*.7z binary
+*.rar binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+
+# Certificates
+*.pem binary
+*.crt binary
+*.key binary
+*.p12 binary
+*.pfx binary
+
+# Database
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+
+# Compiled
+*.so binary
+*.dll binary
+*.dylib binary
+*.exe binary
+
+# =============================================================================
+# LINE ENDING HANDLING
+# =============================================================================
+
+# Force Unix line endings for shell scripts
+*.sh eol=lf
+*.bash eol=lf
+*.zsh eol=lf
+*.fish eol=lf
+
+# Force Unix line endings for configuration files
+*.yml eol=lf
+*.yaml eol=lf
+*.json eol=lf
+*.env eol=lf
+
+# Force Unix line endings for Docker files
+Dockerfile* eol=lf
+*.dockerfile eol=lf
+docker-compose*.yml eol=lf
+
+# Keep Windows line endings for some text files on Windows
+*.bat eol=crlf
+*.cmd eol=crlf
+
+# =============================================================================
+# MERGE STRATEGIES
+# =============================================================================
+
+# Use union merge for package.json and package-lock.json
+package.json merge=union
+package-lock.json merge=union
+
+# Use union merge for yarn.lock and pnpm-lock.yaml
+yarn.lock merge=union
+pnpm-lock.yaml merge=union
+
+# Use union merge for requirements.txt
+requirements.txt merge=union
+
+# Use union merge for docker-compose.yml
+docker-compose.yml merge=union
+
+# Use union merge for .env files (when needed)
+.env merge=union
+
+# =============================================================================
+# LANGUAGE DETECTION
+# =============================================================================
+
+# Mark specific files as having specific languages
+# This helps with syntax highlighting and language-specific features
+
+# Shell scripts
+setup.sh linguist-language=shell
+
+# Docker compose files
+docker-compose.yml linguist-language=yaml
+
+# Environment files
+.env linguist-language=shell
+.env.example linguist-language=shell
+
+# GitIgnore files
+.gitignore linguist-language=gitignore
+.gitattributes linguist-language=gitignore
+
+# =============================================================================
+# EXPAT DETECTION
+# =============================================================================
+
+# Exclude files from language statistics
+**/*.min.js linguist-generated=true
+**/*.min.css linguist-generated=true
+**/node_modules/** linguist-vendored=true
+**/vendor/** linguist-vendored=true
+**/dist/** linguist-generated=true
+**/build/** linguist-generated=true
+**/target/** linguist-generated=true
+**/*.jar linguist-generated=true
+**/*.war linguist-generated=true
+
+# Include specific files in language statistics despite their paths
+!docker-compose.yml linguist-vendored=false
+
+# =============================================================================
+# DIFFERENCES DETECTION
+# =============================================================================
+
+# Use language-specific diff for specific files
+*.sql diff=sql
+*.js diff=javascript
+*.ts diff=typescript
+*.py diff=python
+*.rb diff=ruby
+*.java diff=java
+*.cs diff=csharp
+*.cpp diff=cpp
+*.c diff=c
+*.h diff=c
+*.go diff=golang
+*.php diff=php
+*.pl diff=perl
+*.r diff=r
+*.scala diff=scala
+*.sql diff=sql
+*.html diff=html
+*.css diff=css
+*.xml diff=xml
+*.json diff=json
+*.yaml diff=yaml
+*.yml diff=yaml
+
+# =============================================================================
+# ENCODING
+# =============================================================================
+
+# Set UTF-8 encoding for text files
+*.txt encoding=UTF-8
+*.md encoding=UTF-8
+*.yml encoding=UTF-8
+*.yaml encoding=UTF-8
+*.json encoding=UTF-8
+*.xml encoding=UTF-8
+*.html encoding=UTF-8
+*.css encoding=UTF-8
+*.js encoding=UTF-8
+*.ts encoding=UTF-8
+*.sh encoding=UTF-8
+*.bash encoding=UTF-8
+*.zsh encoding=UTF-8
+*.fish encoding=UTF-8
+
+# =============================================================================
+# LFS (LARGE FILE STORAGE)
+# =============================================================================
+
+# Track large files with Git LFS
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.tar filter=lfs diff=lfs merge=lfs -text
+*.gz filter=lfs diff=lfs merge=lfs -text
+*.bz2 filter=lfs diff=lfs merge=lfs -text
+*.xz filter=lfs diff=lfs merge=lfs -text
+*.7z filter=lfs diff=lfs merge=lfs -text
+*.rar filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.avi filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.wmv filter=lfs diff=lfs merge=lfs -text
+*.flv filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+
+# =============================================================================
+# WEBHOOKS AND AUTOMATION
+# =============================================================================
+
+# These settings help with GitHub's webhooks and automation
+# They don't affect the actual files but help with GitHub's processing
+
+# Detect Dockerfile as Docker
+Dockerfile linguist-language=Dockerfile
+*.dockerfile linguist-language=Dockerfile
+
+# Detect shell scripts properly
+*.sh linguist-language=shell
+setup.sh linguist-language=shell
+
+# Detect Docker Compose files
+docker-compose.yml linguist-language=Docker Compose
+docker-compose.yaml linguist-language=Docker Compose
+
+# =============================================================================
+# CUSTOM ATTRIBUTES FOR THIS PROJECT
+# =============================================================================
+
+# Specific rules for N8N Docker project
+
+# Docker Compose files
+docker-compose.yml linguist-generated=false
+docker-compose.override.yml linguist-generated=false
+
+# Environment files (exclude from language stats)
+.env linguist-generated=false
+.env.example linguist-generated=false
+
+# Setup script (mark as generated by our system)
+setup.sh linguist-generated=false
+
+# Configuration files
+*.conf linguist-language=INI
+*.config linguist-language=INI
+*.ini linguist-language=INI
+
+# Log files
+*.log linguist-generated=true
+logs/* linguist-generated=true
+
+# Backup files
+backups/* linguist-generated=true
+
+# Custom nodes (if any)
+custom-nodes/* linguist-vendored=true
